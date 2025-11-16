@@ -29,19 +29,41 @@
 - Break Page（过渡页）
 - Ending（结束页）
 
-## 安装步骤
+## 🚀 快速开始
 
-1. 安装依赖：
+### 1. 克隆项目
 ```bash
+git clone https://github.com/KatherineSsshen/ppt.git
+cd ppt
+```
+
+### 2. 获取模板文件 ⚠️
+**重要**: 模板文件未包含在仓库中（文件过大）
+
+请按照以下方式获取：
+- 联系项目维护者获取模板文件包
+- 或使用自己的 PPT 模板
+
+详见: [templates/README.md](templates/README.md)
+
+### 3. 安装依赖
+```bash
+# 创建虚拟环境（推荐）
+python3 -m venv .venv
+source .venv/bin/activate  # macOS/Linux
+# .venv\Scripts\activate   # Windows
+
+# 安装依赖
 pip install -r requirements.txt
 ```
 
-2. 运行应用：
+### 4. 运行应用
 ```bash
 python app.py
 ```
 
-3. 访问 `http://localhost:5000`
+### 5. 访问应用
+打开浏览器访问: **http://localhost:5000**
 
 ## 项目结构
 
