@@ -4,6 +4,7 @@ __pycache__/
 *$py.class
 *.so
 .Python
+.venv/
 env/
 venv/
 ENV/
@@ -19,6 +20,15 @@ instance/
 uploads/
 outputs/
 *.pptx~
+user.pptx
+
+# PPT template files (too large for git)
+templates/*.pptx
+*.pptx
+
+# Test files
+test_*.py
+!test_examples/
 
 # IDE
 .vscode/
@@ -29,3 +39,11 @@ outputs/
 # OS
 .DS_Store
 Thumbs.db
+._*
+
+# Logs
+*.log
+
+# Environment variables
+.env
+.env.local
