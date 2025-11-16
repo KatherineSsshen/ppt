@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PPT Beautifier - PPT 自动美化工具</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <header class="header">
+            <h1>🎨 PPT Beautifier</h1>
+            <p class="subtitle">上传您的 PPT，轻松美化每一页</p>
+        </header>
+
+        <!-- 模式切换 -->
+        <div class="mode-selector">
+            <button class="mode-btn active" data-mode="upload">📤 上传美化</button>
+            <button class="mode-btn" data-mode="generate">✨ 文本生成</button>
+        </div>
+
+        <!-- 步骤指示器 -->
+        <div class="steps" id="stepsUpload">
+            <div class="step active" data-step="1">
+                <div class="step-number">1</div>
+                <div class="step-label">上传文件</div>
+            </div>
+            <div class="step" data-step="2">
+                <div class="step-number">2</div>
+                <div class="step-label">标注类型</div>
+            </div>
+            <div class="step" data-step="3">
+                <div class="step-number">3</div>
+                <div class="step-label">下载结果</div>
+            </div>
+        </div>
+
+        <div class="steps" id="stepsGenerate" style="display: none;">
+            <div class="step active" data-step="1">
+                <div class="step-number">1</div>
+                <div class="step-label">输入主题</div>
+            </div>
+            <div class="step" data-step="2">
+                <div class="step-number">2</div>
+                <div class="step-label">生成大纲</div>
+            </div>
+            <div class="step" data-step="3">
+                <div class="step-number">3</div>
+                <div class="step-label">下载PPT</div>
+            </div>
+        </div>
+
+        <!-- 文本生成模式 -->
+        <div class="generate-section" id="generateSection" style="display: none;">
+            <div class="generate-box">
+                <h2>💡 输入您的主题</h2>
+                <p class="hint">描述您想要创建的 PPT 主题，AI 将帮您生成完整大纲</p>
+                <textarea id="topicInput" class="topic-input" placeholder="例如：介绍我们公司的新产品 SmartHome AI 智能家居系统，包括产品特点、技术优势、市场前景等内容..."
+                ></textarea>
+                <button class="btn btn-primary btn-large" id="generateOutlineBtn">
+                    🤖 生成 PPT 大纲
+                </button>
+            </div>
+
+            <!-- 大纲预览和编辑 -->
+            <div class="outline-preview" id="outlinePreview" style="display: none;">
+                <h2>📋 PPT 大纲</h2>
+                <p class="hint">AI 已为您生成大纲，可以编辑后再生成 PPT</p>
+                <div id="outlineContent" class="outline-content"></div>
+                <div class="action-buttons">
+                    <button class="btn btn-secondary" id="regenerateBtn">🔄 重新生成</button>
+                    <button class="btn btn-primary btn-large" id="generatePPTBtn">
+                        ✨ 生成 PPT
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第一步：上传区域 -->
+        <div class="upload-section" id="uploadSection">
+            <div class="upload-box" id="uploadBox">
+                <svg class="upload-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+                </svg>
+                <h3>拖拽文件到这里</h3>
+                <p>或者</p>
+                <button class="btn btn-primary" id="selectFileBtn">选择 PPT 文件</button>
+                <input type="file" id="fileInput" accept=".pptx" hidden>
+                <p class="file-hint">支持 .pptx 格式，最大 50MB</p>
+            </div>
+            
+            <div class="upload-progress" id="uploadProgress" style="display: none;">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <p class="progress-text" id="progressText">上传中...</p>
+            </div>
+        </div>
+
+        <!-- 第二步：标注区域 -->
+        <div class="annotation-section" id="annotationSection" style="display: none;">
+            <div class="annotation-header">
+                <h2>为每页选择合适的类型</h2>
+                <p>共 <span id="totalSlides">0</span> 页</p>
+            </div>
+
+            <div class="slides-container" id="slidesContainer">
+                <!-- 幻灯片卡片将动态插入这里 -->
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-secondary" id="backBtn">重新上传</button>
+                <button class="btn btn-primary btn-large" id="beautifyBtn">
+                    ✨ 开始美化
+                </button>
+            </div>
+        </div>
+
+        <!-- 第三步：下载区域 -->
+        <div class="result-section" id="resultSection" style="display: none;">
+            <div class="result-box">
+                <svg class="success-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                    <polyline points="22 4 12 14.01 9 11.01"/>
+                </svg>
+                <h2>✨ 美化完成！</h2>
+                <p>您的 PPT 已经成功美化</p>
+                <button class="btn btn-primary btn-large" id="downloadBtn">
+                    📥 下载美化后的 PPT
+                </button>
+                <button class="btn btn-secondary" id="newFileBtn">美化新文件</button>
+            </div>
+        </div>
+
+        <!-- 加载动画 -->
+        <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+            <div class="spinner"></div>
+            <p class="loading-text" id="loadingText">处理中，请稍候...</p>
+        </div>
+
+        <!-- 预览放大模态框 -->
+        <div class="preview-modal" id="previewModal">
+            <img id="previewModalImg" src="" alt="放大预览">
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
